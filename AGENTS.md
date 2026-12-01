@@ -19,3 +19,4 @@
   Review `build/test/results/*.out` before copying them to `test/expected/`.
 - Never commit `build/`, compiled objects, `.so`/`.dylib`, or downloaded
   tarballs. Check `git status` and staged file sizes before committing.
+- User documentation lives in `content/docs/opencc/` in the `ext.pgsty.com` repository. [Published guide](https://ext.pgsty.com/docs/opencc/).

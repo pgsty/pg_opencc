@@ -14,3 +14,5 @@ First release.
 - `opencc.explain()`, `opencc.ambiguities()` and `opencc.candidates()`.
 - `opencc.version()`, `opencc.dependents()` and the `opencc.preload` setting.
 - Regression tests, including all 556 golden cases from OpenCC 1.4.2.
+
+[Release notes](https://ext.pgsty.com/release/opencc/0.1.0/)
