@@ -1,65 +1,31 @@
 # pg_opencc
 
-[![Release](https://img.shields.io/github/v/release/pgsty/pg_opencc)](https://github.com/pgsty/pg_opencc/releases/tag/v0.1.0)
+[![Release](https://img.shields.io/github/v/release/pgsty/pg_opencc?display_name=tag&sort=semver)](https://github.com/pgsty/pg_opencc/releases/latest)
+[![opencc documentation](https://img.shields.io/badge/Docs-opencc-slategray?style=flat)](https://ext.pgsty.com/docs/opencc/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-`pg_opencc` packages [OpenCC](https://github.com/BYVoid/OpenCC) as the SQL
-extension `opencc`. Convert between Simplified and Traditional Chinese,
-apply Taiwan or Hong Kong vocabulary, or convert Japanese Kanji forms.
-The shared library embeds the dictionaries used for each conversion.
+`pg_opencc` converts Simplified and Traditional Chinese in SQL, including regional
+vocabulary for Taiwan and Hong Kong. The SQL extension `opencc` embeds OpenCC 1.4.2
+and its dictionaries.
 
-## Install
+## Quick start
 
-Use a UTF8 database. With Pigsty's package manager, run:
+Install the Linux package with PIG. Set `-v` to your PostgreSQL major (15–19). [Get PIG](https://pig.pgsty.com/)
 
 ```sh
 pig repo add pgsql -u
-pig ext add opencc
+pig ext add opencc -v 19
 ```
 
-CI tests PostgreSQL 14–18. Pigsty provides packages for PostgreSQL 15–19.
-See the [download matrix](https://ext.pgsty.com/download/#opencc) for available builds.
-
-Building from the release checkout requires PostgreSQL development headers,
-CMake, Python 3, Make and a C++17 compiler:
-
-```sh
-make PG_CONFIG=pg_config && sudo make install PG_CONFIG=pg_config
-```
-
-## Convert text
-
-A role with `CREATE` privilege on the database can install this trusted extension.
+In a UTF8 database, compare standard Traditional Chinese with Taiwan vocabulary.
 
 ```sql
-CREATE EXTENSION IF NOT EXISTS opencc;
+CREATE EXTENSION opencc;
 
-SELECT opencc.s2twp('安装内存条');
--- 安裝記憶體模組
-
-SELECT opencc.s2twp('海内存知己');
--- 海內存知己
+SELECT opencc.s2t('安装内存条')   AS traditional,
+       opencc.s2twp('安装内存条') AS taiwan;
+-- traditional | taiwan
+-- 安裝內存條  | 安裝記憶體模組
 ```
 
-The Taiwan phrase dictionary converts the hardware term in the first query
-and preserves the word boundary in the second. Use a named config for a
-fixed conversion, or call `opencc.localize` with a target locale.
-
-Conversion functions are immutable within a release and can be used in
-expression indexes or stored generated columns. Review stored dependencies
-before upgrading to a release that changes the conversion dictionaries.
-
-## Documentation
-
-- [User guides](https://ext.pgsty.com/docs/opencc/) and [中文文档](https://ext.pgsty.com/zh/docs/opencc/)
-- [Installation](https://ext.pgsty.com/docs/opencc/installation/)
-- [SQL reference](https://ext.pgsty.com/docs/opencc/reference/)
-- [Release notes](https://ext.pgsty.com/release/opencc/) and [changelog](CHANGELOG.md)
-
-The [vendoring record](vendor/README.md) identifies the OpenCC distribution
-used by the build.
-
-## License
-
-The extension uses the [Apache License 2.0](LICENSE). The bundled engine,
-dictionaries and dependencies are attributed in [NOTICE](NOTICE).
+[SQL reference](https://ext.pgsty.com/docs/opencc/reference/) · [中文文档](https://ext.pgsty.com/zh/docs/opencc/) · [OpenCC and bundled licenses](NOTICE)

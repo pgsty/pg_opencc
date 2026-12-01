@@ -1,6 +1,7 @@
 # Agent notes for pg_opencc
 
-- Package `pg_opencc`, extension `opencc`, fixed schema `opencc`. PostgreSQL 14 – 18.
+- The repository is `pg_opencc`. The SQL extension and its fixed schema are both
+  `opencc`. Pigsty builds the extension for PostgreSQL 15–19.
 - `vendor/opencc` is an unmodified, trimmed OpenCC release. Do not edit it by
   hand. Re-vendor it with `tools/vendor-opencc.sh` and record the tag, commit
   and tarball SHA-256 in `vendor/README.md`.
